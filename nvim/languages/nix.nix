@@ -1,8 +1,5 @@
 { pkgs, ... }: {
   plugins = {
-    # Add Nix to treesitter
-    treesitter.settings.ensure_installed = [ "nix" ];
-
     # Configure LSP for Nix
     lsp.servers.nil_ls = {
       enable = true;

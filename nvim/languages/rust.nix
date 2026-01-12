@@ -1,8 +1,5 @@
 { pkgs, ... }: {
   plugins = {
-    # Add Rust to treesitter
-    treesitter.settings.ensure_installed = [ "rust" ];
-
     # Configure rustaceanvim
     rustaceanvim = {
       enable = true;

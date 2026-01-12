@@ -15,16 +15,19 @@
     ./alacritty
     ./nvim
     ./amethyst
+    ./claude-code
   ];
 
   programs.git = {
     enable = true;
-    userName = "20k-ultra";
-    userEmail = "3946250+20k-ultra@users.noreply.github.com";
-    extraConfig = {
+    settings = {
+      user = {
+        name = "20k-ultra";
+        email = "3946250+20k-ultra@users.noreply.github.com";
+        signingkey = "~/.ssh/id_ed25519";
+      };
       gpg.format = "ssh";
       commit.gpgsign = false;
-      user.signingkey = "~/.ssh/id_ed25519";
     };
   };
 
@@ -38,7 +41,6 @@
     jq
     btop
     k9s
-    claude-code
     ripgrep
     nghttp2
     websocat

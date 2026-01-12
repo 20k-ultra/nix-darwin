@@ -1,17 +1,5 @@
 { pkgs, ... }: {
   plugins = {
-    # Add Go to treesitter
-    treesitter = {
-      enable = true;
-      settings = {
-        ensure_installed = [ "go" ];
-        highlight = {
-          enable = true;
-          additional_vim_regex_highlighting = false;
-        };
-      };
-    };
-
     # Configure LSP for Go
     lsp.servers.gopls = {
       enable = true;

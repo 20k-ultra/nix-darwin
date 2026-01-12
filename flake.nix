@@ -5,7 +5,7 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     darwin.url = "github:lnl7/nix-darwin";
     darwin.inputs.nixpkgs.follows = "nixpkgs";
-    home-manager.url = "github:nix-community/home-manager";
+    home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nur.url = "github:nix-community/NUR";
 
@@ -32,7 +32,7 @@
             nixpkgs.config.allowBroken = true;
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
-            home-manager.sharedModules = [ inputs.nixvim.homeManagerModules.nixvim ];
+            home-manager.sharedModules = [ inputs.nixvim.homeModules.nixvim ];
 
             # Simply import the home.nix file instead of duplicating everything
             home-manager.users.mig = import ./home.nix;

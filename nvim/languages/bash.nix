@@ -1,8 +1,5 @@
 { pkgs, ... }: {
   plugins = {
-    # Add Bash to treesitter for better syntax highlighting
-    treesitter.settings.ensure_installed = [ "bash" ];
-
     # Configure LSP for Bash
     lsp.servers.bashls = {
       enable = true;

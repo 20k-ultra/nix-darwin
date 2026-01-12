@@ -1,17 +1,5 @@
 { pkgs, ... }: {
   plugins = {
-    # Add Protobuf to treesitter
-    treesitter = {
-      enable = true;
-      settings = {
-        ensure_installed = [ "proto" ];
-        highlight = {
-          enable = true;
-          additional_vim_regex_highlighting = false;
-        };
-      };
-    };
-
     # Configure conform-nvim for Protobuf formatting
     conform-nvim = {
       enable = true;
