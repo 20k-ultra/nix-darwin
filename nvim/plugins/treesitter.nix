@@ -6,6 +6,7 @@
     treesitter = {
       enable = true;
       folding = true;
+      highlight.enable = true;
       # Install grammars via Nix packages
       grammarPackages = with pkgs.vimPlugins.nvim-treesitter.builtGrammars; [
         go
