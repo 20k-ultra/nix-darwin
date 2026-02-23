@@ -3,6 +3,7 @@
 {
   home.file.".amethyst.yml".text = ''
     layouts:
+      - row
       - tall
       - wide
       - column
