@@ -15,7 +15,6 @@
     ./alacritty
     ./nvim
     ./amethyst
-    ./claude-code
   ];
 
   programs.git = {
