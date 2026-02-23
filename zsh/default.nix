@@ -55,6 +55,9 @@
       # Add ~/.local/bin to PATH (used by Claude Code native install)
       export PATH="$HOME/.local/bin:$PATH"
 
+      # Add ~/.raildev to PATH
+      export PATH="$HOME/.raildev:$PATH"
+
       # Add Homebrew to PATH for Apple Silicon Macs
       if [[ -f /opt/homebrew/bin/brew ]]; then
         eval "$(/opt/homebrew/bin/brew shellenv)"
