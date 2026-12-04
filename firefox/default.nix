@@ -16,6 +16,9 @@
         "browser.ctrlTab.sortByRecentlyUsed" = true;
         "browser.startup.page" = 0;
         "dom.security.https_only_mode" = true;
+        # Trust the root CAs the macOS keychain trusts, which includes raildev's
+        # dev CA (~/.railway-dev/certs/rootCA.pem, added by `raildev tls setup`).
+        "security.enterprise_roots.enabled" = true;
       };
 
       extensions = {
