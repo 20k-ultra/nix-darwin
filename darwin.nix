@@ -21,7 +21,6 @@
   system.build.applications = pkgs.lib.mkForce (pkgs.buildEnv {
     name = "applications";
     paths = [
-      pkgs.firefox-devedition # Use standard Firefox Developer Edition
       pkgs.discord
     ];
     pathsToLink = [ "/Applications" ];
