@@ -20,7 +20,6 @@
 
       extensions = {
         packages = with pkgs.nur.repos.rycee.firefox-addons; [
-          bitwarden
           vimium
           darkreader
           ublock-origin

@@ -41,6 +41,7 @@
     # Example: Install casks (GUI apps)
     casks = [
       "amethyst"
+      "bitwarden"
     ];
     # Example: Install brews (CLI tools)
     brews = [
