@@ -63,6 +63,9 @@
     '';
 
     envExtra = ''
+      # Tells the monorepo's teardown-nix recipe to leave this Nix install alone.
+      # Without it, raildev setup (mise install) uninstalls /nix.
+      export RAILDEV_KEEP_NIX=1
       if [[ "''${BASH_ENV:-}" != /Users/mig/.config/mise/raildev.bash ]]; then export RAILDEV_ORIGINAL_BASH_ENV="''${BASH_ENV:-}"; export BASH_ENV=/Users/mig/.config/mise/raildev.bash; fi
       if [[ ! -o interactive && ! -o login ]]; then eval "$(/Users/mig/.local/bin/mise activate zsh)"; fi
     '';
