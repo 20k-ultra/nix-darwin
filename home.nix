@@ -32,6 +32,7 @@
 
   home.packages = with pkgs; [
     git
+    gh
     google-cloud-sdk
     gnumake
     tree
