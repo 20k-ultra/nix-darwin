@@ -63,10 +63,13 @@
     dock = {
       autohide = true; # Automatically hide the Dock
       mru-spaces = false; # Prevent automatic rearrangement of spaces
+      persistent-apps = [ ]; # Keep no apps pinned in the Dock
     };
     NSGlobalDomain = {
       # Disable natural scrolling
       "com.apple.swipescrolldirection" = false;
+      AppleInterfaceStyle = "Dark";
+      _HIHideMenuBar = true; # Auto-hide the menu bar
     };
     trackpad = {
       # Enable tap-to-click
