@@ -31,7 +31,11 @@
     enable = true;
     onActivation = {
       autoUpdate = false;
-      cleanup = "zap";
+      # Same result as cleanup = "zap". The pinned nix-darwin passes --cleanup,
+      # which current Homebrew rejects, so the replacement flags go in by hand.
+      # After a flake update that fixes it, go back to cleanup = "zap".
+      cleanup = "none";
+      extraFlags = [ "--zap" "--force-cleanup" ];
       upgrade = false;
     };
     global = {
