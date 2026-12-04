@@ -20,9 +20,10 @@
   outputs = inputs@{ nixpkgs, home-manager, darwin, nur, nixvim, flake-parts, ... }:
     let
       system = "aarch64-darwin";
-    in
-    {
-      darwinConfigurations."ghost-m3" = darwin.lib.darwinSystem {
+
+      # Every machine shares darwin.nix and home.nix.
+      # extraModules holds what differs on one machine.
+      mkHost = extraModules: darwin.lib.darwinSystem {
         inherit system;
         modules = [
           ./darwin.nix
@@ -41,8 +42,15 @@
               inputs.nur.overlays.default
             ];
           }
-        ];
+        ] ++ extraModules;
         specialArgs = { inherit inputs; };
       };
+    in
+    {
+      # MacBook Pro
+      darwinConfigurations."ghost-m3" = mkHost [ ];
+
+      # Mac Studio (27" monitor)
+      darwinConfigurations."ghost-studio" = mkHost [ ./hosts/ghost-studio.nix ];
     };
 }
