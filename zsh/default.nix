@@ -38,6 +38,8 @@
 
     shellAliases = rec {
       dotfiles = "cd ~/.config/nix";
+      # raildev needs the app's own CLI (the Nix build has no `tailscale ssh`)
+      tailscale = "/Applications/Tailscale.app/Contents/MacOS/Tailscale";
       railway-local = "RAILWAY_ENV=dev ~/Projects/cli/target/release/railway";
       railway-staging = "RAILWAY_ENV=staging ~/Projects/cli/target/release/railway";
       railway-prod = "RAILWAY_ENV=prod ~/Projects/cli/target/release/railway";
@@ -49,7 +51,21 @@
       gf = "git fetch";
       gca = "git commit --amend";
       gpf = "git push -f";
+      gcp-staging = "gcloud config set project railway-infra-staging && gcloud container clusters get-credentials railway-us-west1 --region=us-west1 && kubectl config use-context gke_railway-infra-staging_us-west1_railway-us-west1";
+      gcp-production = "gcloud config set project railway-infra && gcloud container clusters get-credentials railway-us-west1 --region=us-west1 && kubectl config use-context gke_railway-infra_us-west1_railway-us-west1";
     };
+
+    # raildev's installer (packages/raildev/scripts/shared/mise) looks for these
+    # exact lines in ~/.zshenv. Keep them byte for byte.
+    # raildev's tab completion (~/.raildev/completions/_raildev)
+    initExtraBeforeCompInit = ''
+      fpath=("$HOME/.raildev/completions" $fpath)
+    '';
+
+    envExtra = ''
+      if [[ "''${BASH_ENV:-}" != /Users/mig/.config/mise/raildev.bash ]]; then export RAILDEV_ORIGINAL_BASH_ENV="''${BASH_ENV:-}"; export BASH_ENV=/Users/mig/.config/mise/raildev.bash; fi
+      if [[ ! -o interactive && ! -o login ]]; then eval "$(/Users/mig/.local/bin/mise activate zsh)"; fi
+    '';
 
     initContent = ''
       # Add ~/.local/bin to PATH (used by Claude Code native install)
@@ -57,6 +73,13 @@
 
       # Add ~/.raildev to PATH
       export PATH="$HOME/.raildev:$PATH"
+
+      # The Railway CLI that raildev installs
+      export PATH="$HOME/.railway/bin:$PATH"
+
+      # mise, for raildev. Its installer looks for these exact lines in ~/.zshrc.
+      eval "$(/Users/mig/.local/bin/mise activate zsh)"
+      if [[ "''${BASH_ENV:-}" != /Users/mig/.config/mise/raildev.bash ]]; then export RAILDEV_ORIGINAL_BASH_ENV="''${BASH_ENV:-}"; export BASH_ENV=/Users/mig/.config/mise/raildev.bash; fi
 
       # Add Homebrew to PATH for Apple Silicon Macs
       if [[ -f /opt/homebrew/bin/brew ]]; then
