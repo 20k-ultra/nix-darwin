@@ -42,6 +42,7 @@
     casks = [
       "amethyst"
       "bitwarden"
+      "stats"
     ];
     # Example: Install brews (CLI tools)
     brews = [
