@@ -84,6 +84,10 @@
       eval "$(/Users/mig/.local/bin/mise activate zsh)"
       if [[ "''${BASH_ENV:-}" != /Users/mig/.config/mise/raildev.bash ]]; then export RAILDEV_ORIGINAL_BASH_ENV="''${BASH_ENV:-}"; export BASH_ENV=/Users/mig/.config/mise/raildev.bash; fi
 
+      # raildev shell completion. `raildev doctor` (env/shell-completion) looks
+      # for this exact line in ~/.zshrc. Keep it byte for byte.
+      [[ -r "$HOME/.raildev/completions/_raildev" ]] && { fpath=("$HOME/.raildev/completions" $fpath); autoload -Uz compinit; (( $+functions[compdef] )) || compinit -i; autoload -Uz _raildev; compdef _raildev raildev; }
+
       # Add Homebrew to PATH for Apple Silicon Macs
       if [[ -f /opt/homebrew/bin/brew ]]; then
         eval "$(/opt/homebrew/bin/brew shellenv)"
