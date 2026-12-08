@@ -24,6 +24,9 @@
         # Trust the root CAs the macOS keychain trusts, which includes raildev's
         # dev CA (~/.railway-dev/certs/rootCA.pem, added by `raildev tls setup`).
         "security.enterprise_roots.enabled" = true;
+        # Typing `go/foo` in the URL bar opens the Tailscale go link instead of
+        # searching for it.
+        "browser.fixup.domainwhitelist.go" = true;
       };
 
       extensions = {
