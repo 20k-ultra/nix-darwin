@@ -3,7 +3,12 @@
 {
   programs.firefox = {
     enable = true;
-    package = pkgs.firefox-devedition; # Use the standard Firefox Developer Edition package
+    # macOS 27 only lets apps signed by Mozilla touch
+    # ~/Library/Application Support/Firefox. The nixpkgs build is unsigned, so it
+    # cannot lock its profile and fails with "A copy of Firefox is already open".
+    # Home Manager still writes the profile, settings and extensions; the app
+    # itself comes from the "firefox@developer-edition" cask in darwin.nix.
+    package = null;
 
     profiles.default = {
       id = 0;
