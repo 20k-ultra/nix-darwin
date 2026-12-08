@@ -141,22 +141,22 @@
       mod: mod2
       key: n
 
-    # Throw to screen (1-4)
+    # Throw to screen (1-4), mirrors focus-screen keys on mod2
     throw-screen-1:
-      mod: mod1
-      key: "1"
+      mod: mod2
+      key: w
 
     throw-screen-2:
-      mod: mod1
-      key: "2"
+      mod: mod2
+      key: e
 
     throw-screen-3:
-      mod: mod1
-      key: "3"
+      mod: mod2
+      key: r
 
     throw-screen-4:
-      mod: mod1
-      key: "4"
+      mod: mod2
+      key: q
 
     throw-space-1:
       mod: mod1
