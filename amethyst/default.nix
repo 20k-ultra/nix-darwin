@@ -53,7 +53,7 @@
 
     # Window behavior
     new-windows-to-main: false
-    follow-space-thrown-windows: true
+    follow-space-thrown-windows: false
     window-resize-step: 5
     restore-layouts-on-launch: true
 
