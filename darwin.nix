@@ -60,6 +60,8 @@
       "orbstack"
       # Mozilla-signed Firefox. See the package note in firefox/default.nix.
       "firefox@developer-edition"
+      # Game-stream client. The Linux desktop runs Sunshine as the server.
+      "moonlight"
     ];
     # Example: Install brews (CLI tools)
     brews = [
@@ -115,6 +117,11 @@
         "122" = optKey 23;
       };
   };
+
+  # Caps Lock as Control on every keyboard, same as ghost. nix-darwin applies
+  # it with hidutil on each rebuild and again at boot.
+  system.keyboard.enableKeyMapping = true;
+  system.keyboard.remapCapsLockToControl = true;
 
   # Reload hotkeys without needing to log out
   system.activationScripts.postActivation.text = ''

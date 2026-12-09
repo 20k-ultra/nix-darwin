@@ -48,7 +48,7 @@
     in
     {
       # MacBook Pro
-      darwinConfigurations."ghost-m3" = mkHost [ ];
+      darwinConfigurations."ghost-m3" = mkHost [ ./hosts/ghost-m3.nix ];
 
       # Mac Studio (27" monitor)
       darwinConfigurations."ghost-studio" = mkHost [ ./hosts/ghost-studio.nix ];
