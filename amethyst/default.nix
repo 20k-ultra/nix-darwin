@@ -2,9 +2,11 @@
 
 {
   home.file.".amethyst.yml".text = ''
+    # tall first: same as Hyprland's master layout on ghost (main window
+    # on the left, the rest stacked on the right).
     layouts:
-      - row
       - tall
+      - row
       - wide
       - column
 
@@ -17,6 +19,11 @@
       - option
       - shift
       - control
+
+    # Option alone, for the keys shared with Hyprland on ghost (SUPER there,
+    # on the same physical key).
+    mod3:
+      - option
 
     window-margins: true
     window-margin-size: 15
@@ -67,11 +74,11 @@
       key: space
 
     shrink-main:
-      mod: mod1
+      mod: mod3
       key: h
 
     expand-main:
-      mod: mod1
+      mod: mod3
       key: l
 
     increase-main:
@@ -82,13 +89,14 @@
       mod: mod1
       key: "."
 
-    # Focus key bindings
-    focus-ccw:
-      mod: mod1
+    # Focus key bindings. j = next, k = previous, like Hyprland's
+    # cyclenext/cycleprev on ghost.
+    focus-cw:
+      mod: mod3
       key: j
 
-    focus-cw:
-      mod: mod1
+    focus-ccw:
+      mod: mod3
       key: k
 
     focus-main:
@@ -121,16 +129,16 @@
       key: q
 
     # Swap key bindings
-    swap-ccw:
+    swap-cw:
       mod: mod2
       key: j
 
-    swap-cw:
+    swap-ccw:
       mod: mod2
       key: k
 
     swap-main:
-      mod: mod1
+      mod: mod3
       key: enter
 
     swap-screen-ccw:
