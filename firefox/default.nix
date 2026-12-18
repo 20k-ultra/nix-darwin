@@ -10,7 +10,11 @@
   home.activation.firefoxInstallsIni = lib.mkIf pkgs.stdenv.isDarwin
     (lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       ini="$HOME/Library/Application Support/Firefox/installs.ini"
-      if ! grep -q '^\[1F42C145FFDD4120\]' "$ini" 2>/dev/null; then
+      # Also rewrite it when Firefox has pointed it at another profile. It does
+      # that when the app is older than the version that last opened
+      # Profiles/default: it refuses the profile and makes an empty one.
+      if ! grep -A1 '^\[1F42C145FFDD4120\]' "$ini" 2>/dev/null \
+          | grep -qx 'Default=Profiles/default'; then
         run mkdir -p "$(dirname "$ini")"
         run rm -f "$ini"
         printf '[1F42C145FFDD4120]\nDefault=Profiles/default\nLocked=1\n\n' \
