@@ -74,6 +74,9 @@
       # Add ~/.local/bin to PATH (used by Claude Code native install)
       export PATH="$HOME/.local/bin:$PATH"
 
+      # Add ~/.cargo/bin to PATH (rustup's tools, and trig)
+      export PATH="$HOME/.cargo/bin:$PATH"
+
       # Add ~/.raildev to PATH
       export PATH="$HOME/.raildev:$PATH"
 
