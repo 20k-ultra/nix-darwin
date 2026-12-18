@@ -58,7 +58,6 @@
           tree-style-tab
           decentraleyes
           facebook-container
-          onepassword-password-manager
         ];
       };
 
