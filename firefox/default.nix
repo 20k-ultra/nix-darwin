@@ -1,6 +1,23 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
+  # Firefox records which profile an install uses in installs.ini and in an
+  # [Install<hash>] section of profiles.ini. Home Manager makes profiles.ini a
+  # read-only link, so without installs.ini Firefox can't save the choice and
+  # shows "Choose a profile" on every launch. The hash comes from the app's
+  # path, /Applications/Firefox Developer Edition.app, so it is the same on
+  # every Mac. Written as a real file so Firefox can still update it.
+  home.activation.firefoxInstallsIni = lib.mkIf pkgs.stdenv.isDarwin
+    (lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      ini="$HOME/Library/Application Support/Firefox/installs.ini"
+      if ! grep -q '^\[1F42C145FFDD4120\]' "$ini" 2>/dev/null; then
+        run mkdir -p "$(dirname "$ini")"
+        run rm -f "$ini"
+        printf '[1F42C145FFDD4120]\nDefault=Profiles/default\nLocked=1\n\n' \
+          | run tee "$ini" > /dev/null
+      fi
+    '');
+
   programs.firefox = {
     enable = true;
     # macOS 27 only lets apps signed by Mozilla touch
