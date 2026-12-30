@@ -1,4 +1,7 @@
 { ... }: {
+  # Voice chat in games streamed from the Linux desktop.
+  imports = [ ../mac-mic ];
+
   # Settings only the Mac Studio gets. Keep this to hardware differences;
   # apps, keybinds and everything else belong in darwin.nix and home.nix so
   # both machines stay the same.
