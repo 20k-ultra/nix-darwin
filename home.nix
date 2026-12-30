@@ -36,7 +36,6 @@
     google-cloud-sdk
     gnumake
     tree
-    discord
     gnupg
     jq
     btop
@@ -49,7 +48,7 @@
     nerd-fonts.jetbrains-mono
   ];
 
-  # Copy Nix apps (Alacritty, Firefox, Discord) into ~/Applications/Home Manager Apps
+  # Copy Nix apps (Alacritty, Firefox) into ~/Applications/Home Manager Apps
   # as real app bundles. The default is symlinks, which Spotlight does not index.
   targets.darwin.linkApps.enable = false;
   targets.darwin.copyApps.enable = true;

@@ -5,7 +5,6 @@
   environment.systemPackages =
     [
       pkgs.vim
-      pkgs.discord
       pkgs.go
     ];
 
@@ -17,14 +16,6 @@
 
   # Set primary user for system defaults
   system.primaryUser = "mig";
-
-  system.build.applications = pkgs.lib.mkForce (pkgs.buildEnv {
-    name = "applications";
-    paths = [
-      pkgs.discord
-    ];
-    pathsToLink = [ "/Applications" ];
-  });
 
   homebrew = {
     enable = true;
